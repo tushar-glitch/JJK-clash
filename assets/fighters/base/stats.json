@@ -1,0 +1,16 @@
+{
+  "hp": 150,
+  "maxEnergy": 100,
+  "startEnergy": 50,
+  "energyRegen": 4,
+  "walkSpeed": 4.5,
+  "jumpVelocity": 9,
+  "gravity": 25,
+  "airControl": 0.08,
+  "dashSpeed": 14,
+  "dashFrames": 10,
+  "dashRecovery": 8,
+  "hurtRadius": 0.4,
+  "hurtHeight": 1.85,
+  "pushRadius": 0.45
+}

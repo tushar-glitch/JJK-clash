@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fight</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; color: #fff; }
+  #game { position: fixed; inset: 0; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  .bars { position: absolute; top: 16px; width: 40%; }
+  .bars.p1 { left: 16px; } .bars.p2 { right: 16px; }
+  .hp, .en { height: 18px; background: #0008; border: 2px solid #fff; }
+  .en { height: 8px; margin-top: 4px; width: 70%; }
+  .p2 .hp, .p2 .en { margin-left: auto; transform: scaleX(-1); }
+  .hp div { height: 100%; background: linear-gradient(#ffe15a, #e8a21c); }
+  .en div { height: 100%; background: #6fd7ff; }
+  .p1 .name, .p2 .name { font-weight: 700; margin-top: 4px; text-shadow: 0 1px 2px #000; }
+  .p2 .name { text-align: right; }
+  #timer { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-size: 40px; font-weight: 800; text-shadow: 0 2px 4px #000; }
+  #banner { position: absolute; top: 40%; width: 100%; text-align: center; font-size: 72px; font-weight: 900; text-shadow: 0 4px 12px #000; }
+  #help { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 12px; opacity: 0.8; text-shadow: 0 1px 2px #000; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+  <div class="bars p1"><div class="hp"><div></div></div><div class="en"><div></div></div><div class="name">PLAYER 1</div></div>
+  <div class="bars p2"><div class="hp"><div></div></div><div class="en"><div></div></div><div class="name">PLAYER 2</div></div>
+  <div id="timer"></div>
+  <div id="banner"></div>
+  <div id="help">
+    P1: WASD move · Space jump · L-Shift dash · F light · G heavy · H special · R block &nbsp;|&nbsp;
+    P2: Arrows · Enter jump · R-Shift dash · . light · / heavy · ; special · ' block &nbsp;|&nbsp;
+    C camera · ` hitboxes · gamepads work too
+  </div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

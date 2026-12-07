@@ -1,0 +1,1026 @@
+Okay, I am thinking of making a game, but in the past, I have not made any game. This time, I don't want to just make a game that is only on a website. I want to make a full-fledged game. I have the idea about a game as well. I will talk about the inner details of the games later.
+
+Firstly, can you tell me? Given my experience, I am particularly a backend engineer, and I am comfortable primarily with a TypeScript-based tech stack. I have little to no idea about Python. I have no idea about game development. I have done C++, but only on the DSA side. Again, I don't want to build low-latency C++ games. The idea is not a high-end game, but a casual type of game, like a 1v1 fighting game kind of. I want to stick to JavaScript and TypeScript only.
+
+The thing is, if I only make the game on the website, which I can make somehow, website-based games are not that popular. I want users to literally download my game and then play it. Can you tell me what way or what path I should go while starting to build that game?
+Bro, given your background, I would actually recommend building your game using a JavaScript/TypeScript game engine and publishing it as a downloadable desktop/mobile game, rather than starting with a conventional website game.
+
+And yes, you can do this without learning Python or switching to C++.
+
+There is one important distinction I want you to understand first:
+
+A game that runs in a browser and a game that users download and install are not necessarily built using different programming languages or technologies.
+
+You can write your game in TypeScript, use a game engine, compile/package it for native platforms, and distribute it as an actual installable game.
+
+Let's look at the path I'd recommend.
+
+1. Understand your technology options
+There are three particularly relevant options for your requirements.
+
+1. Cocos Creator
+
+(My first recommendation)
+
+JavaScript and TypeScript support.
+Actual game engine with a visual editor.
+Scene management, animations, physics, input handling.
+Can build downloadable Windows, macOS, Android and iOS games.
+Documentation: Cocos Creator ·
+
+2. Phaser
+
+Excellent TypeScript support.
+Great for 2D games.
+Primarily browser-based.
+Can package a game into a desktop application using Electron.
+Downside: You need additional technology for desktop packaging. Phaser itself isn't a standalone native game engine.
+
+Documentation: Phaser Docs ·
+
+3. Godot
+
+Excellent indie game engine.
+Great 2D and 3D capabilities.
+Exports to desktop and mobile.
+Uses GDScript or C# rather than TypeScript as its official gameplay languages.
+Downside: You would have to learn another language.
+
+Documentation: Godot Docs ·
+
+2. What I would choose in your situation
+I'd start with Cocos Creator + TypeScript.
+
+Here's why.
+
+Think of Cocos as something similar to a frontend framework, except it is designed specifically for games.
+
+In a regular web application, you have:
+
+Components
+Pages/routes
+State management
+DOM rendering
+Event handling
+In a game engine, you have:
+
+Scenes
+Game objects
+Sprites
+Animations
+Physics
+Collision detection
+Game loop
+Input handling
+The engine handles much of the complicated rendering and game infrastructure. You write the actual game logic.
+
+And importantly, you're not limited to a browser.
+
+For example, you could develop your entire game in TypeScript and eventually produce a Windows executable that someone downloads, installs and launches like any other PC game.
+
+No browser required.
+
+3. How your overall architecture could look
+This is where your backend experience will become useful.
+
+Imagine your game is a 1v1 online fighting game.
+
+I'd separate it into two major parts:
+
+Game client
+(TypeScript · Cocos Creator)
+
+Game mechanics
+
+Movement, attacks, health, damage
+
+Game rendering
+
+Sprites, animations, effects
+
+Player input
+
+Keyboard, controller, touch
+
+Networking
+
+WebSocket, synchronization
+
+Real-time communication
+
+WebSocket / game networking protocol
+
+Backend infrastructure
+(Node.js · TypeScript)
+
+Authentication
+
+Accounts and sessions
+
+Matchmaking
+
+Finding opponents
+
+Game server
+
+Match state and validation
+
+Persistence
+
+Rankings, profiles, history
+
+Notice something?
+
+Your backend stack doesn't need to change significantly. You can continue using Node.js, TypeScript, PostgreSQL, Redis, etc.
+
+However, one important thing: a real-time fighting game has different networking requirements from an ordinary web application. We'll eventually need to understand concepts like:
+
+Client prediction
+Server reconciliation
+Interpolation
+Rollback netcode
+Tick rate
+Latency compensation
+Don't worry about these yet.
+
+4. The development roadmap I'd follow
+Since you're completely new to game development, I wouldn't recommend immediately starting your actual game idea.
+
+I'd take this approach:
+
+Learn basic game development concepts
+
+Spend 2–3 days understanding:
+
+Game loops and frames (FPS)
+Scenes and game objects
+Sprites and sprite sheets
+Animations
+Collision detection
+Physics and input handling
+You don't need to master everything.
+
+Learn Cocos Creator
+
+Spend approximately 4–5 days building a very small 2D game.
+
+Learn how to:
+
+Create scenes.
+Add characters and backgrounds.
+Move characters using TypeScript.
+Implement animations.
+Detect collisions.
+Handle keyboard inputs.
+Add sound effects.
+Build a basic fighting-game prototype
+
+Before implementing your actual idea, build a tiny prototype:
+
+Two characters.
+Both characters can move.
+Both can attack.
+Health decreases when hit.
+A basic health bar.
+One character wins when the opponent's health reaches zero.
+Initially, both players can use the same keyboard.
+
+No backend. No multiplayer. No accounts.
+
+Build and distribute the game
+
+Learn how to export your project as a Windows application.
+
+Test the actual executable on your computer, independently of the Cocos editor.
+
+Later, you can distribute it through platforms like Steam or itch.io.
+
+Start implementing your actual game
+
+Once the basic game works, start implementing your actual concept.
+
+This is where we can introduce backend services, online multiplayer, matchmaking, leaderboards, player accounts, etc., depending on your idea.
+
+5. A few important things to understand
+1. You don't need to learn C++.
+
+Cocos has native engine components implemented in lower-level languages, but you can write your gameplay code in TypeScript. You might need native build tools installed, but that doesn't mean you'll be writing C++.
+
+2. You don't need Python or machine learning.
+
+Your entire application and backend can be TypeScript-based.
+
+3. Don't underestimate game development.
+
+Your backend experience will help with architecture, networking, databases and infrastructure.
+
+But game development introduces an entirely different skill set: animation, visual assets, physics, frame-based execution, rendering and gameplay design.
+
+4. Don't start with multiplayer.
+
+This is particularly important for a fighting game. Getting two characters to fight locally is relatively straightforward. Making two remote players experience the same fight fairly despite network latency is a much harder problem.
+
+My final recommendation
+Cocos Creator
+
+Game engine
+
+(Recommended)
+
+Layer	Technology
+Game engine	Cocos Creator
+Game programming	TypeScript
+Initial target	Windows desktop
+Backend	Node.js + TypeScript
+Communication	WebSocket
+Database	PostgreSQL
+Caching / matchmaking	Redis
+Distribution	Steam / itch.io
+One thing I'd like to establish before we start learning anything:
+
+What platforms are you ultimately imagining for your game?
+
+1. Where should users play your game?
+
+PC (Windows, downloadable game)
+
+Mobile (Android and iOS)
+
+Both PC and mobile
+
+PC initially, mobile later
+
+2. What visual style are you considering?
+
+2D
+
+2.5D (2D gameplay with 3D visuals)
+
+3D
+
+Not decided yet
+
+[Continue]
+
+These two decisions can influence which engine and architecture we should commit to.
+
+My intended game platforms: PC (Windows, downloadable game). Visual style: 3D. Recommend the development path accordingly.
+Bro, this changes my recommendation slightly.
+
+Since your target is a downloadable Windows PC game with 3D graphics, I'd approach this as proper game development, not as a web application packaged into an executable.
+
+My recommendation is to investigate Cocos Creator 3D first, while also evaluating Babylon.js as an alternative.
+
+You can stay in TypeScript and Node.js. You don't need to learn Python or start writing C++.
+
+However, there's an important trade-off: the most established professional 3D PC game engines generally use C#, C++ or other languages rather than TypeScript. So we'll choose an engine based on your language constraint, not pretend every engine has the same capabilities.
+
+1. Engine selection for a 3D Windows game
+Here's how I'd rank your options.
+
+Engine
+
+Language
+
+Windows executable
+
+My assessment
+
+Cocos Creator 3.8
+
+TypeScript
+
+Native
+
+Best fit for your constraints
+
+Babylon.js
+
+TypeScript
+
+Via desktop wrapper
+
+Good alternative
+
+Unity
+
+C#
+
+Native
+
+Excellent engine, but language mismatch
+
+Unreal Engine
+
+C++
+
+Native
+
+Unnecessary complexity for your requirements
+
+Why Cocos Creator?
+Toolbar | Cocos Creator
+
+Animation System | Cocos Creator
+Advanced: Add Light, Shadow and Skeleton Animation | Cocos Creator
+Cocos Creator 3.8 is particularly interesting because it provides:
+
+3D scene editing.
+
+3D models, materials and lighting.
+
+Skeletal animation.
+
+Physics and collision systems.
+
+Camera and rendering systems.
+
+TypeScript gameplay scripts.
+
+Native Windows publishing.
+
+It even has an official beginner tutorial for building a complete 3D game. 
+
+Cocos Creator
++2
+
+Resources:
+
+Download Cocos Creator
+
+Official documentation
+
+First 3D game tutorial
+
+One important technical clarification: Your gameplay code can be TypeScript, but native Windows builds require Visual Studio's C++ development toolchain. You'll install it; you don't need to write C++ gameplay code. 
+
+Cocos Creator
++1
+
+What about Babylon.js?
+Babylon.js docs
+Babylon.js is another interesting option. It's a TypeScript-friendly 3D engine with a dedicated visual editor.
+
+However, its natural environment is web rendering. To distribute it as a Windows desktop game, you'd generally package it using something like Electron.
+
+For your objective, I'd prefer Cocos because native game publishing is built into its workflow.
+
+You can explore it here: Babylon.js Editor documentation. 
+
+Babylon.js Editor
++1
+
+2. Understand what you'll actually be learning
+Since you're coming from backend development, don't think of game development as simply learning another framework.
+
+There are several new concepts you'll encounter.
+
+Scene Panel | Cocos Creator
+
+A. 3D mathematics and transformations
+
+X, Y, Z coordinates.
+
+Position, rotation and scale.
+
+Vectors and directions.
+
+Local vs world coordinates.
+
+Camera perspective.
+
+Your DSA knowledge and C++ mathematics exposure will help here.
+
+Link from the Legend of Zelda - Finished Projects - Blender Artists Community
+
+B. 3D assets and graphics
+
+Meshes and textures.
+
+Materials and shaders.
+
+Lighting and shadows.
+
+Character models.
+
+Rigging and skeletons.
+
+You'll eventually use tools like Blender for working with 3D assets. You don't need to become a professional 3D artist.
+
+Berserk Fighter Animation Pack - iClone/Motion - Reallusion Content Store
+
+C. Animation and gameplay
+
+Animation state machines.
+
+Idle, walking, attacking and blocking.
+
+Character controllers.
+
+Hit detection.
+
+Health and damage systems.
+
+Game states.
+
+This is where most of your actual game logic will live.
+
+NEWS | TEKKEN OFFICIAL | バンダイナムコエンターテインメント公式サイト
+
+D. Game architecture
+
+Game loop.
+
+Frame rate and delta time.
+
+Input processing.
+
+Physics simulation.
+
+Entity/component architecture.
+
+Audio and UI systems.
+
+Don't try to learn all of these before opening the engine. Learn them as you build.
+
+3. The actual development roadmap
+I'd divide your learning and development into six phases.
+
+Phase 1 — Get comfortable with Cocos Creator
+
+Start here
+Learn:
+
+Editor interface and project structure.
+
+Scenes, nodes and components.
+
+TypeScript scripts.
+
+3D objects and transforms.
+
+Camera, lights and materials.
+
+Deliverable: A 3D scene containing a floor, camera, lighting and a controllable cube.
+
+Phase 2 — 3D character fundamentals
+
+Learn:
+
+Importing 3D models.
+
+Character skeletons and rigging.
+
+Skeletal animations.
+
+Character movement.
+
+Animation transitions.
+
+Camera following a character.
+
+Deliverable: A character that can walk, run, turn and jump.
+
+Phase 3 — Fighting mechanics
+
+This is particularly important for your game.
+
+Learn:
+
+Attack animations.
+
+Hitboxes and hurtboxes.
+
+Collision detection.
+
+Blocking and dodging.
+
+Damage calculation.
+
+Health bars.
+
+Character state machines.
+
+Deliverable: Two characters fighting locally against each other.
+
+Phase 4 — Complete the standalone PC game
+
+Learn:
+
+Main menu and settings.
+
+Game UI.
+
+Sound effects and music.
+
+Loading screens.
+
+Scene transitions.
+
+Performance optimization.
+
+Windows executable generation.
+
+Deliverable: A playable standalone Windows game.
+
+Phase 5 — Multiplayer infrastructure
+
+Now bring in your backend expertise.
+
+Learn:
+
+WebSocket communication.
+
+Matchmaking.
+
+Game session management.
+
+Server-authoritative game logic.
+
+Client prediction.
+
+Rollback networking and synchronization.
+
+Deliverable: Two players playing against each other over the internet.
+
+Phase 6 — Production and distribution
+
+Player accounts.
+
+Leaderboards and rankings.
+
+Match history.
+
+Anti-cheat considerations.
+
+Crash reporting and analytics.
+
+Game updates and distribution through Steam.
+
+Deliverable: Your actual game ready for public release.
+
+4. How I imagine your eventual tech stack
+Your game architecture
+Windows Game Client
+
+TypeScript
+Cocos Creator
+
+Rendering · Animations · Physics · Gameplay · UI · Networking
+
+WebSocket
+
+Node.js Backend
+
+Authentication · Matchmaking · Game sessions · APIs
+
+PostgreSQL
+
+Users, rankings, history
+
+Redis
+
+Queues, matchmaking, sessions
+
+One architectural decision we'll revisit later: for a competitive fighting game, the networking model is extremely important. We shouldn't simply put the entire game simulation behind ordinary REST APIs or assume basic WebSocket synchronization will be sufficient.
+
+5. What I'd have you do first
+Don't start with your actual game idea yet.
+
+I want you to complete one small exercise:
+
+First practical assignment
+Create your first 3D game scene
+
+Simple Movement using Gamepad and Keyboard - Unity Game Development Tutorial
+Install Cocos Creator 3.8 LTS.
+
+Create a new 3D project.
+
+Add a plane as the ground.
+
+Add a cube or capsule as the player.
+
+Add a camera and directional light.
+
+Write a TypeScript component that moves the player using WASD.
+
+Run the scene.
+
+Don't worry about graphics quality. The objective is to understand how the engine works.
+
+One final suggestion: don't spend weeks learning Blender, advanced graphics programming or 3D mathematics before developing anything. Use free/licensed 3D assets initially and concentrate on gameplay.
+
+My recommendation: Cocos Creator 3.8 LTS + TypeScript. Start with a tiny 3D game, build a local fighting prototype, and only then introduce multiplayer and backend infrastructure.
+
+Once you've installed Cocos, we can go through the engine step by step, almost like our previous video-infrastructure lessons, but this time building an actual game as we learn.
+
+So let me tell you about the idea of my game. Like I have decided on only higher level. I have not think of that much detail for now. So it will be kind of a, like 1v1 fighting game. So you can say like Tekken, but Tekken is a 2D game. I want to make a 3D game. For initial, I want to give it like kind of a Minecraft-like feel, like characters should be like Minecraft style, but still telling you that the idea is in initial phase. I might change the idea to, like, have the real characters with the real physics. So the idea can change, but the main idea of fighting, of making moves, let's say punching, kicking, or maybe special moves, flying also, maybe some other special move, anything can be in that fighting game. So keeping this in idea, now can you tell me, like, what should be the ideal path for me?
+Bro, now I have a much better picture of what you're trying to build.
+
+You're essentially thinking of a 3D arena fighting game, inspired by Tekken's combat mechanics, but potentially with Minecraft-like characters and an art style.
+
+And there's something important about your idea that changes how I'd approach development:
+
+You should build the fighting system independently of the character models and visual style.
+
+Why? Because you might start with blocky Minecraft-style characters and later switch to realistic human characters. You don't want to rewrite your entire fighting system just because you changed the character models.
+
+I'd actually approach this as building a small fighting-game engine first, using a proper 3D game engine.
+
+1. First, understand the kind of game you're building
+マイクラPvPを自力で鍛えた時に気づいた事:永久保存版｜らいが
+
+Blocky / voxel characters
+
+A possible initial art direction.
+
+Tekken 8-A Passionate and Thrilling Fighting
+–  EasySMX
+
+Realistic 3D characters
+
+A possible future visual direction.
+
+Acquista Tekken 7 - PS4
+
+Combat mechanics
+
+Punches, kicks, blocks, combos and special moves.
+
+Divine Knockout (DKO) - Starter Edition | Deku Deals
+
+3D arena
+
+Camera, environment, positioning and boundaries.
+
+One distinction: Tekken is itself a 3D fighting game, even though its combat traditionally takes place on a largely 2D plane, with 3D movement and sidestepping.
+
+You might want a similar movement system, or you might want unrestricted movement in a 3D arena. That's a gameplay decision we'll make later.
+
+2. My most important recommendation: separate gameplay from visuals
+This is probably the most important architectural decision you'll make.
+
+Suppose you initially have a blocky character:
+
+[Rev-Share] 3D Voxel Model Rig/Animator — polycount
+
+Later, you replace it with a realistic character:
+
+3D Fighter - TurboSquid 2128779
+
+Ideally, your fighting logic shouldn't care.
+
+I'd design the game with these separate systems:
+
+Fighter architecture
+Fighter Controller
+
+The central coordinator for a fighter
+
+Movement System
+
+Walk, run, jump, dodge
+
+Combat System
+
+Punch, kick, block, damage
+
+Animation System
+
+Idle, attack, hit, fall
+
+Physics / Collision
+
+Grounding, hit detection
+
+Character Presentation
+
+3D model · Skeleton · Materials · Animation assets
+
+For example, your combat system might expose operations like:
+
+fighter.attack("heavy-punch");
+fighter.attack("high-kick");
+fighter.block();
+fighter.jump();
+fighter.takeDamage(20);
+
+These are conceptual APIs, not actual Cocos APIs.
+
+The combat system decides what happens. The presentation system decides how it looks.
+
+You can replace the character model, animations and effects without rewriting the combat rules.
+
+I'd also make attacks data-driven rather than hardcoding every move into separate functions.
+
+For example:
+
+interface AttackDefinition {
+  id: string;
+  damage: number;
+  startupFrames: number;
+  activeFrames: number;
+  recoveryFrames: number;
+  knockback: number;
+}
+
+Eventually, you can define hundreds of moves using configurations like this.
+
+3. Understand the fighting mechanics before the graphics
+This is where I'd spend a significant portion of your learning.
+
+A fighting game is not simply two characters with collision detection punching each other.
+
+There are several interconnected systems.
+
+Costumes | RYU | Character Data | CAPCOM:Shadaloo C.R.I.
+
+Character state machine
+
+A fighter can be in states such as:
+
+Idle
+
+Walking
+
+Jumping
+
+Attacking
+
+Blocking
+
+Taking damage
+
+Knocked down
+
+You need rules governing which transitions are allowed.
+
+Oh noes!
+
+Hitboxes and hurtboxes
+
+This is fundamental.
+
+Hitbox: the region where an attack can connect.
+
+Hurtbox: the region where a character can receive damage.
+
+A punch animation doesn't automatically mean the opponent should receive damage.
+
+Steam Community :: DEAD OR ALIVE 6
+
+Combat timing and combos
+
+Learn:
+
+Startup frames.
+
+Active frames.
+
+Recovery frames.
+
+Hit stun.
+
+Block stun.
+
+Combo windows.
+
+These determine whether fighting feels responsive and fair.
+
+Nexus
+
+Special moves and abilities
+
+Your idea of flying, special attacks and other moves can eventually become an ability system.
+
+Each ability can define its animation, movement, damage, hitboxes, effects and cooldown or resource cost.
+
+One important thing about physics
+You mentioned wanting realistic physics.
+
+I'd avoid making the entire fighting system depend on realistic rigidbody simulation.
+
+For example, when a character punches another character, you generally want predictable, designed behavior rather than two physics bodies producing unpredictable motion.
+
+A better approach:
+
+Character movement: controlled character controller.
+
+Attacks: animation-driven hitboxes.
+
+Damage and knockback: custom combat rules.
+
+Environment interactions: physics engine.
+
+Optional ragdoll effects: physics engine.
+
+This gives you control over the gameplay while still allowing impressive physical effects.
+
+4. Decide your movement model early
+There are two different directions you could take.
+
+Option A: Tekken-style movement
+
+Tekken 6 Platinum Hits Xbox 360 Original Mídia Física Lacrado - www.maicongames.com.br
+
+Characters primarily fight along one horizontal plane.
+
+Forward/backward movement.
+
+Jumping and sidestepping.
+
+Camera tracks both fighters.
+
+This is comparatively easier to develop.
+
+Option B: Full 3D arena fighting
+
+PS5 Limited Run #57: Mighty Fight Federation
+ – Limited Run Games
+
+Movement in all directions.
+
+More complex camera behavior.
+
+More complicated positioning and targeting.
+
+Aerial movement and attacks become more natural.
+
+This gives you more freedom but significantly increases development complexity.
+
+My suggestion: Initially build a 3D game with a constrained fighting plane. Use actual 3D models, animations, lighting and camera, but limit horizontal movement to a fighting plane.
+
+You can expand into full 3D movement later.
+
+5. The development roadmap I'd actually follow
+I'd change the earlier roadmap slightly to make it specific to your fighting game.
+
+Learn Cocos Creator and basic 3D concepts
+
+Approx. 1 week.
+
+Nodes, components and scenes.
+
+3D transformations.
+
+Camera and lighting.
+
+TypeScript scripts.
+
+Game loop and delta time.
+
+Deliverable: A 3D environment with a controllable capsule character.
+
+Character development and animation
+
+Approx. 1 week.
+
+Import 3D character models.
+
+Understand skeletons and rigging.
+
+Import animations.
+
+Create animation state machines.
+
+Implement movement and jumping.
+
+Learn basic Blender workflows, but don't spend weeks learning modeling.
+
+Deliverable: A character that can walk, jump, punch and kick.
+
+Build the combat engine
+
+Approx. 2 weeks.
+
+Fighter state machine.
+
+Hitboxes and hurtboxes.
+
+Attack definitions.
+
+Damage calculation.
+
+Knockback and hit reactions.
+
+Blocking and combos.
+
+Deliverable: Two characters fighting locally.
+
+Build a complete playable prototype
+
+Arena.
+
+Camera system.
+
+Health bars.
+
+Round timer.
+
+Win/loss conditions.
+
+Main menu.
+
+Sound effects.
+
+Deliverable: A small but complete offline fighting game.
+
+Online multiplayer
+
+Now introduce your Node.js backend.
+
+Matchmaking.
+
+Game session management.
+
+WebSocket communication.
+
+Synchronization.
+
+Rollback netcode.
+
+Server-side validation.
+
+Deliverable: Two players fighting over the internet.
+
+Production
+
+Character selection.
+
+More moves and abilities.
+
+More arenas.
+
+Rankings.
+
+Player progression.
+
+Steam distribution.
+
+Deliverable: Your actual game.
+
+These are learning milestones, not guaranteed completion estimates. A polished fighting game can take considerably longer.
+
+6. One hardware consideration
+I remember your laptop has an Intel HD Graphics 520 integrated GPU and an i5 processor.
+
+This is worth considering before we start.
+
+You can experiment with 3D development, but I'd initially use:
+
+Low-poly characters.
+
+Simple materials.
+
+Minimal real-time shadows.
+
+Small arenas.
+
+Low-resolution textures.
+
+Basic lighting.
+
+Don't begin with realistic characters, complex environments and advanced visual effects. Your first goal is gameplay, not graphical quality.
+
+7. The resources I'd use
+Resource
+
+Purpose
+
+Cocos documentation
+
+Engine fundamentals
+
+Blender
+
+3D models and asset editing
+
+Mixamo
+
+Character rigging and animations
+
+Sketchfab
+
+Finding 3D assets
+
+Kenney Assets
+
+Free game assets
+
+Check individual asset licenses before using them in a commercial game.
+
+My final recommendation
+I want you to think of this project in two separate layers:
+
+Game engine: Cocos Creator, responsible for rendering, animation, input, physics and the game loop.
+
+Your fighting-game system: Your own TypeScript architecture responsible for characters, attacks, combos, damage, abilities and combat rules.
+
+The second layer is where I think you should invest most of your engineering effort.
+
+One final decision before we start building:
+
+Are you comfortable keeping the entire development in JavaScript/TypeScript even if that means accepting some limitations compared with Unity or Unreal?
+
+I ask because if TypeScript is a strict requirement, I'll design our learning path around Cocos. If the priority is making the best possible 3D fighting game and you're willing to learn C#, Unity becomes a serious alternative. I wouldn't want you to discover this trade-off six months into development.
